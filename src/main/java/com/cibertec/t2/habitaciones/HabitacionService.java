@@ -17,6 +17,9 @@ public class HabitacionService {
     }
 
     public String registrar(Habitacion habitacion) {
+        if (!habitacion.getNumero().matches("[123]\\d{2}")) {
+            return "Ingrese una habitacion valida";
+        }
         return "";
     }
 }
