@@ -1,0 +1,44 @@
+package com.cibertec.t2.habitaciones;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.time.Clock;
+import java.time.LocalDate;
+import java.time.ZoneId;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.verifyNoInteractions;
+
+@ExtendWith(MockitoExtension.class)
+class HabitacionServiceTest {
+
+    @Mock
+    private HabitacionRepository repository;
+
+    private HabitacionService service;
+
+    @BeforeEach
+    void setUp() {
+        Clock clock = Clock.fixed(
+                LocalDate.of(2026, 12, 4).atStartOfDay(ZoneId.systemDefault()).toInstant(),
+                ZoneId.systemDefault()
+        );
+        service = new HabitacionService(repository, clock);
+    }
+
+    @Test
+    @DisplayName("Numero con primer digito distinto de 1, 2 o 3 devuelve error")
+    void numeroInvalido() {
+        Habitacion habitacion = new Habitacion("412", "Gustavo", LocalDate.of(2026, 12, 5));
+
+        String resultado = service.registrar(habitacion);
+
+        assertEquals("Ingrese una habitacion valida", resultado);
+        verifyNoInteractions(repository);
+    }
+}
