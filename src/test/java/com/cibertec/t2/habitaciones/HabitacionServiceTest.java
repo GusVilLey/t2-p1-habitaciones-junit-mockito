@@ -12,7 +12,9 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class HabitacionServiceTest {
@@ -73,5 +75,17 @@ class HabitacionServiceTest {
 
         assertEquals("Debe ingresar los datos requeridos", resultado);
         verifyNoInteractions(repository);
+    }
+
+    @Test
+    @DisplayName("Datos validos registran la habitacion")
+    void registroExitoso() {
+        Habitacion habitacion = new Habitacion("101", "Gustavo", LocalDate.of(2026, 12, 5));
+        when(repository.guardar(habitacion)).thenReturn(habitacion);
+
+        String resultado = service.registrar(habitacion);
+
+        assertEquals("El registro ha sido exitoso", resultado);
+        verify(repository).guardar(habitacion);
     }
 }
