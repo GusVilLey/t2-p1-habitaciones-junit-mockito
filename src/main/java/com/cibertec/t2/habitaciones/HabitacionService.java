@@ -1,6 +1,7 @@
 package com.cibertec.t2.habitaciones;
 
 import java.time.Clock;
+import java.time.LocalDate;
 
 /**
  * Stub inicial (RED): aún no valida nada.
@@ -23,6 +24,10 @@ public class HabitacionService {
 
         if (!nombreValido(habitacion.getNombreCliente())) {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+
+        if (!habitacion.getFechaReserva().isAfter(LocalDate.now(clock))) {
+            return "Debe ingresar una fecha valida";
         }
 
         return "";
