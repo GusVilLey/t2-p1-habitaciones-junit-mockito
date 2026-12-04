@@ -63,4 +63,15 @@ class HabitacionServiceTest {
         assertEquals("Debe ingresar una fecha valida", resultado);
         verifyNoInteractions(repository);
     }
+
+    @Test
+    @DisplayName("Campos vacios devuelven mensaje de datos requeridos")
+    void camposVacios() {
+        Habitacion habitacion = new Habitacion("", "   ", null);
+
+        String resultado = service.registrar(habitacion);
+
+        assertEquals("Debe ingresar los datos requeridos", resultado);
+        verifyNoInteractions(repository);
+    }
 }
