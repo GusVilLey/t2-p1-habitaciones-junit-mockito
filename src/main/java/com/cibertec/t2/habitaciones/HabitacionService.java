@@ -18,6 +18,12 @@ public class HabitacionService {
     }
 
     public String registrar(Habitacion habitacion) {
+        if (esBlanco(habitacion.getNumero())
+                || esBlanco(habitacion.getNombreCliente())
+                || habitacion.getFechaReserva() == null) {
+            return "Debe ingresar los datos requeridos";
+        }
+
         if (!habitacion.getNumero().matches("[123]\\d{2}")) {
             return "Ingrese una habitacion valida";
         }
@@ -31,6 +37,10 @@ public class HabitacionService {
         }
 
         return "";
+    }
+
+    private boolean esBlanco(String valor) {
+        return valor == null || valor.trim().isEmpty();
     }
 
     private boolean nombreValido(String nombre) {
