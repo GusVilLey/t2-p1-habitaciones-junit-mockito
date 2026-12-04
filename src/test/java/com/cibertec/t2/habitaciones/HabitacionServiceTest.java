@@ -52,4 +52,15 @@ class HabitacionServiceTest {
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
         verifyNoInteractions(repository);
     }
+
+    @Test
+    @DisplayName("Fecha de reserva pasada devuelve error")
+    void fechaInvalida() {
+        Habitacion habitacion = new Habitacion("101", "Gustavo", LocalDate.of(2026, 12, 3));
+
+        String resultado = service.registrar(habitacion);
+
+        assertEquals("Debe ingresar una fecha valida", resultado);
+        verifyNoInteractions(repository);
+    }
 }
