@@ -36,7 +36,8 @@ public class HabitacionService {
             return "Debe ingresar una fecha valida";
         }
 
-        return "";
+        repository.guardar(habitacion);
+        return "El registro ha sido exitoso";
     }
 
     private boolean esBlanco(String valor) {
