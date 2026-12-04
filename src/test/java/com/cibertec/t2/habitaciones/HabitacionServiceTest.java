@@ -41,4 +41,15 @@ class HabitacionServiceTest {
         assertEquals("Ingrese una habitacion valida", resultado);
         verifyNoInteractions(repository);
     }
+
+    @Test
+    @DisplayName("Nombre con menos de cuatro letras devuelve error")
+    void nombreInvalido() {
+        Habitacion habitacion = new Habitacion("101", "Ana", LocalDate.of(2026, 12, 5));
+
+        String resultado = service.registrar(habitacion);
+
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+        verifyNoInteractions(repository);
+    }
 }
