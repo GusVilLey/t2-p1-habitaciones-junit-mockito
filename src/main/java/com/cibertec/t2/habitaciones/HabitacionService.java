@@ -20,6 +20,19 @@ public class HabitacionService {
         if (!habitacion.getNumero().matches("[123]\\d{2}")) {
             return "Ingrese una habitacion valida";
         }
+
+        if (!nombreValido(habitacion.getNombreCliente())) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+
         return "";
+    }
+
+    private boolean nombreValido(String nombre) {
+        String limpio = nombre.trim();
+        long letras = limpio.chars().filter(Character::isLetter).count();
+        boolean soloLetrasOEspacios = limpio.chars()
+                .allMatch(c -> Character.isLetter(c) || Character.isWhitespace(c));
+        return letras >= 4 && soloLetrasOEspacios;
     }
 }
